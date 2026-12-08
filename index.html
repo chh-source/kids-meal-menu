@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>우리 아이 완밥 메뉴판</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&family=Jua&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#f6f1e7,#161b20);--card:light-dark(#fffaf0,#222a31);--ink:light-dark(#22282d,#eef1f3);
+--muted:light-dark(#5f676d,#a7b0b7);--accent:#e9762b;--green:#3f8f5a;--line:light-dark(#e3d9c6,#36414a)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Gowun Dodum",system-ui,sans-serif;overflow-x:clip;
+padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+h1,h2,h3,.j{font-family:Jua,"Gowun Dodum",sans-serif;font-weight:400;margin:0;line-height:1.2}
+.wrap{max-width:1000px;margin:auto;padding:0 max(5vw,16px)}
+header{padding-top:24px}
+h1{font-size:clamp(28px,6vw,42px);color:var(--green)}
+.sub{color:var(--muted);margin:4px 0 0}
+.kid{margin-top:14px;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:14px 16px}
+.kid .age{font-size:20px}
+.kid .age b{color:var(--accent);font-weight:400}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.tag{font-size:14px;padding:4px 10px;border-radius:99px;background:var(--bg);border:1px solid var(--line)}
+nav{display:flex;gap:8px;margin-top:18px;position:sticky;top:0;z-index:2;background:var(--bg);padding:10px 0}
+nav button{flex:1;min-height:52px;border-radius:16px;border:2px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-family:Jua,sans-serif;font-size:18px;cursor:pointer}
+nav button[aria-selected=true]{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 14%,var(--card))}
+button:focus-visible,input:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+main{padding:12px 0 40px}
+section[hidden]{display:none}
+.bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.chip{min-height:40px;padding:0 14px;border-radius:99px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--c,var(--accent));border-color:var(--c,var(--accent));color:#fff}
+.pick{margin-left:auto;background:var(--accent);border-color:var(--accent);color:#fff;font-family:Jua,sans-serif;font-size:17px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:12px;margin-top:14px}
+.menu{background:var(--card);border:1px solid var(--line);border-left:6px solid var(--c);border-radius:18px;padding:12px 14px;display:flex;gap:12px}
+.menu .e{font-size:38px;line-height:1.1;flex:none}
+.menu h3{font-size:21px}
+.menu .cat{font-size:13px;color:var(--c)}
+.menu p{margin:6px 0 0;font-size:14.5px;color:var(--muted)}
+.menu.hit{animation:hit 1.2s ease 2}
+@keyframes hit{50%{box-shadow:0 0 0 5px var(--accent)}}
+.count{color:var(--muted);margin-top:10px;font-size:14px}
+.search{display:flex;gap:8px;margin-top:4px}
+.search input{flex:1;min-height:52px;border-radius:16px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-size:17px;padding:0 14px}
+.search button{min-height:52px;padding:0 18px;border-radius:16px;border:0;background:#d23b2f;color:#fff;font:inherit;font-family:Jua,sans-serif;font-size:17px;cursor:pointer}
+.box{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px 16px;margin-top:14px}
+.box p{margin:4px 0 0;color:var(--muted)}
+.rec{display:flex;gap:12px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:10px;color:var(--ink);text-decoration:none}
+.rec img{width:128px;aspect-ratio:16/9;object-fit:cover;border-radius:12px;flex:none;background:var(--line)}
+.rec b{display:block;font-weight:400;font-size:16.5px;line-height:1.3}
+.rec small{display:block;color:var(--muted);font-size:13px;margin-top:3px}
+.rec .m{display:inline-block;font-size:12.5px;padding:1px 8px;border-radius:99px;background:color-mix(in srgb,var(--green) 16%,var(--card));color:var(--green);margin:4px 4px 0 0}
+.empty{text-align:center;padding:30px 12px}
+.empty .e{font-size:54px}
+footer{padding-bottom:40px;color:var(--muted);font-size:13px}
+@media (prefers-reduced-motion:reduce){.menu.hit{animation:none;box-shadow:0 0 0 5px var(--accent)}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <h1>우리 아이 완밥 메뉴판</h1>
+  <p class="sub" id="goal"></p>
+  <div class="kid" id="kid"></div>
+</header>
+
+<nav role="tablist">
+  <button role="tab" data-t="menu" aria-selected="true">🍚 좋아하는 메뉴</button>
+  <button role="tab" data-t="rec" aria-selected="false">⭐ 저장한 레시피</button>
+  <button role="tab" data-t="find" aria-selected="false">🔍 영상 찾기</button>
+</nav>
+
+<main>
+  <section id="menu">
+    <div class="bar" id="cats"></div>
+    <div class="grid" id="menus"></div>
+    <p class="count" id="mcount"></p>
+  </section>
+
+  <section id="rec" hidden>
+    <div class="bar" id="rmain"></div>
+    <div class="grid" id="recs"></div>
+  </section>
+
+  <section id="find" hidden>
+    <h2>재료로 유아식 영상 찾기</h2>
+    <form class="search" id="sf">
+      <input id="q" placeholder="예: 애호박 두부" autocomplete="off" aria-label="주재료">
+      <button>유튜브 검색</button>
+    </form>
+    <div class="box">
+      <b class="j">Claude에게 골라달라고 하기</b>
+      <p>프로젝트 채팅에 "애호박, 두부로 영상 찾아줘"처럼 주재료를 말하면 저염·잘게 다진 레시피 위주로 3~5개를 골라드려요. 마음에 드는 영상은 "2번 저장"이라고 하면 ⭐ 저장한 레시피에 추가돼요.</p>
+    </div>
+    <div class="box">
+      <b class="j">우리 아이 조리 기준</b>
+      <p>소금·간장은 최소로, 고기는 얇게 저며 잘게, 콩나물 같은 긴 줄기는 짧게, 동그란 음식은 4등분.</p>
+    </div>
+  </section>
+</main>
+<footer>메뉴는 menus.js, 레시피는 recipes.js 파일에 저장돼요. 영상은 유튜브에 연결해 보여줘요.</footer>
+</div>
+
+<script src="menus.js"></script>
+<script src="recipes.js"></script>
+<script>
+{
+const KID = window.KID || {}, CATS = window.CATS || [], MENUS = window.MENUS || [], RECIPES = window.RECIPES || [];
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const catOf = n => CATS.find(c => c.name === n) || {color:'#888', emoji:'🍽️'};
+
+/* 아이 정보: 개월 수 자동 계산 */
+function kid(){
+  const [y, m] = (KID.born || '').split('-').map(Number);
+  const now = new Date();
+  const months = y ? (now.getFullYear() - y) * 12 + (now.getMonth() + 1 - m) : null;
+  $('#goal').textContent = KID.goal || '';
+  $('#kid').innerHTML = (months !== null ? `<div class="age j">${y}년 ${m}월생 · 생후 <b>${months}개월</b></div>` : '') +
+    `<div class="tags">${(KID.notes || []).map(n => `<span class="tag">${esc(n)}</span>`).join('')}</div>`;
+}
+
+/* 좋아하는 메뉴 */
+let cat = '전체';
+function menus(){
+  const used = CATS.filter(c => MENUS.some(x => x.cat === c.name));
+  $('#cats').innerHTML = [{name:'전체', emoji:'🍽️', color:'var(--accent)'}, ...used].map(c =>
+    `<button class="chip" style="--c:${c.color}" data-c="${esc(c.name)}" aria-pressed="${c.name === cat}">${c.emoji} ${esc(c.name)}</button>`).join('') +
+    `<button class="chip pick" id="pick">🎲 오늘 뭐 먹지?</button>`;
+  const list = MENUS.filter(x => cat === '전체' || x.cat === cat);
+  $('#menus').innerHTML = list.map(x => { const c = catOf(x.cat); return `
+    <div class="menu" style="--c:${c.color}" data-n="${esc(x.name)}">
+      <span class="e" aria-hidden="true">${esc(x.emoji || c.emoji)}</span>
+      <div><span class="cat">${esc(x.cat)}</span><h3>${esc(x.name)}</h3><p>${esc(x.tip)}</p></div>
+    </div>`}).join('');
+  $('#mcount').textContent = `좋아하는 메뉴 ${MENUS.length}가지`;
+}
+$('#cats').addEventListener('click', e => {
+  const b = e.target.closest('button'); if(!b) return;
+  if(b.id === 'pick'){
+    const list = MENUS.filter(x => cat === '전체' || x.cat === cat);
+    const x = list[Math.floor(Math.random() * list.length)]; if(!x) return;
+    const el = [...document.querySelectorAll('.menu')].find(d => d.dataset.n === x.name);
+    document.querySelectorAll('.menu.hit').forEach(d => d.classList.remove('hit'));
+    void el.offsetWidth; el.classList.add('hit');
+    el.scrollIntoView({behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth', block:'center'});
+    return;
+  }
+  cat = b.dataset.c; menus();
+});
+
+/* 저장한 레시피 */
+let rm = '전체';
+function recs(){
+  if(!RECIPES.length){
+    $('#rmain').innerHTML = '';
+    $('#recs').innerHTML = `<div class="box empty" style="grid-column:1/-1"><div class="e">📒</div><h3>아직 저장한 레시피가 없어요</h3><p>🔍 영상 찾기에서 재료로 영상을 받아보고 마음에 드는 걸 저장해 보세요.</p></div>`;
+    return;
+  }
+  const mains = [...new Set(RECIPES.flatMap(r => r.main || []))];
+  $('#rmain').innerHTML = ['전체', ...mains].map(m => `<button class="chip" data-m="${esc(m)}" aria-pressed="${m === rm}">${esc(m)}</button>`).join('');
+  const list = RECIPES.filter(r => rm === '전체' || (r.main || []).includes(rm)).slice().reverse();
+  $('#recs').innerHTML = list.map(r => `
+    <a class="rec" href="https://www.youtube.com/watch?v=${encodeURIComponent(r.id)}" target="_blank" rel="noopener">
+      <img alt="" loading="lazy" src="https://i.ytimg.com/vi/${encodeURIComponent(r.id)}/mqdefault.jpg">
+      <span><b>${esc(r.t)}</b><small>${esc(r.ch)}${r.saved ? ' · ' + esc(r.saved) + ' 저장' : ''}</small>
+      ${(r.main || []).map(m => `<span class="m">${esc(m)}</span>`).join('')}
+      ${r.memo ? `<small>${esc(r.memo)}</small>` : ''}</span>
+    </a>`).join('');
+}
+$('#rmain').addEventListener('click', e => { const b = e.target.closest('button'); if(b){ rm = b.dataset.m; recs(); } });
+
+/* 영상 찾기: 유튜브 검색 열기 */
+$('#sf').addEventListener('submit', e => {
+  e.preventDefault();
+  const q = $('#q').value.trim(); if(!q) return;
+  window.open('https://www.youtube.com/results?search_query=' + encodeURIComponent('유아식 ' + q + ' 레시피'), '_blank', 'noopener');
+});
+
+/* 탭 */
+function tab(t){
+  document.querySelectorAll('nav button').forEach(b => b.setAttribute('aria-selected', b.dataset.t === t));
+  document.querySelectorAll('main section').forEach(s => s.hidden = s.id !== t);
+  history.replaceState(null, '', '#' + t);
+}
+document.querySelector('nav').addEventListener('click', e => { const b = e.target.closest('button'); if(b) tab(b.dataset.t); });
+
+kid(); menus(); recs();
+const h = location.hash.slice(1); if(['menu','rec','find'].includes(h)) tab(h);
+}
+</script>
+</body>
+</html>
