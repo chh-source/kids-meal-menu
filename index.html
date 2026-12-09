@@ -291,7 +291,7 @@ async function recommend(raw){
     lastResults = [];
     $('#fmsg').textContent = err.reason === 'quotaExceeded' ? '오늘 검색 한도를 다 썼어요. 내일 다시 해 주세요(이미 찾아본 재료는 계속 보여요).'
       : (err.reason === 'keyInvalid' || /API key/i.test(err.message)) ? '유튜브 검색 키가 맞지 않아요. ⚙️ 설정에서 다시 넣어 주세요.'
-      : /referer|referrer/i.test(err.message) ? '키의 웹사이트 제한에 이 주소가 빠져 있어요. 키 설정에서 chh-source.github.io/* 를 추가해 주세요.'
+      : (/referer|referrer|permission denied/i.test(err.message) || err.reason === 'forbidden') ? '키의 웹사이트 제한에 이 주소가 빠져 있어요. 키 설정에서 chh-source.github.io/* 를 추가해 주세요.'
       : '영상을 불러오지 못했어요. 잠시 뒤 다시 해 주세요. (' + err.message + ')';
   }finally{ $('#sb').disabled = false; }
 }
