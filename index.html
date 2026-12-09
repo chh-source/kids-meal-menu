@@ -181,11 +181,14 @@ let toastT; function toast(t){ const el=$('#toast'); el.textContent=t; el.classL
 
 /* ---------- 아이 정보 ---------- */
 (function kid(){
-  const [y, m] = (KID.born || '').split('-').map(Number);
+  const [y, m, d = 1] = (KID.born || '').split('-').map(Number);
   const now = new Date();
-  const months = y ? (now.getFullYear() - y) * 12 + (now.getMonth() + 1 - m) : null;
+  let months = y ? (now.getFullYear() - y) * 12 + (now.getMonth() + 1 - m) : null;
+  /* 이번 달 생일(달이 짧으면 말일)이 아직 안 지났으면 한 달 빼기 */
+  const lastDay = new Date(now.getFullYear(), now.getMonth() + 1, 0).getDate();
+  if(months !== null && now.getDate() < Math.min(d, lastDay)) months--;
   $('#goal').textContent = KID.goal || '';
-  $('#kid').innerHTML = (months !== null ? `<div class="age j">${y}년 ${m}월생 · 생후 <b>${months}개월</b></div>` : '') +
+  $('#kid').innerHTML = (months !== null ? `<div class="age j">${y}년 ${m}월 ${d}일생 · 생후 <b>${months}개월</b></div>` : '') +
     `<div class="tags">${(KID.notes || []).map(n => `<span class="tag">${esc(n)}</span>`).join('')}</div>`;
 })();
 
